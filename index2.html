@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>jQuery effects</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="icons/icon 2.png" type="image/png" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="nav-bar">
+        <ul>
+          <li><a href="index.html">Intro to jQuery</a></li>
+          <li><a href="index2.html">jQuery effects</a></li>
+          <li><a href="index3.html">DOM manipulation</a></li>
+          <li><a href="index4.html">Animations</a></li>
+          <li><a href="index5.html">Mini Project</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Task 2: Visibility Methods -->
+    <section id="visibility-section">
+      <p class="h2">Visibility Methods</p>
+      <p id="myParagraph">This is a paragraph to hide and show.</p>
+      <div class="buttons">
+        <button id="showBtn">Show</button>
+        <button id="hideBtn">Hide</button>
+        <button id="toggleBtn">Toggle</button>
+      </div>
+    </section>
+
+    <!-- Task 3: Fade Methods -->
+    <section id="fade-section">
+      <p class="h2">Fade Methods</p>
+      <p>
+        <img
+          id="myImage"
+          src="https://www.fearfreehappyhomes.com/wp-content/uploads/2021/04/bigstock-Kitten-In-Pink-Blanket-Looking-415440131.jpg"
+          alt="Cute cat"
+          width="200"
+        />
+      </p>
+
+      <div class="buttons">
+        <button id="fadeInBtn">Fade In</button>
+        <button id="fadeOutBtn">Fade Out</button>
+        <button id="fadeToggleBtn">Fade Toggle</button>
+      </div>
+    </section>
+
+    <!-- Task 4: Slide Methods -->
+    <section id="slide-section">
+      <p class="h2">Slide Methods</p>
+      <div class="buttons">
+        <button id="slideDownBtn">Slide Down</button>
+        <button id="slideUpBtn">Slide Up</button>
+        <button id="slideToggleBtn">Slide Toggle</button>
+      </div>
+
+      <div id="panel">
+        <p>This is a collapsible panel using jQuery slide methods.</p>
+      </div>
+    </section>
+
+    <!-- include jQuery -->
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      $(document).ready(function () {
+        console.log("jQuery is working!");
+        $("*").css({
+          padding: "0",
+          margin: "0",
+        });
+
+        $("#header").css({
+          "background-color": "#8451c3",
+          padding: "30px",
+          margin: "0px",
+          "align-items": "center",
+        });
+        $(".nav-bar").css({});
+
+        $("ul").css({
+          display: "flex",
+          "list-style": "none",
+          gap: "50px",
+          "text-align": "center",
+          "justify-content": "center",
+          "align-items": "center",
+        });
+
+        $("ul li a").css({
+          "font-family": "MyFontL",
+          color: "white",
+          "text-decoration": "none",
+          margin: "0",
+          padding: "0",
+        });
+
+        $("section").css({
+          margin: "20px",
+        });
+
+        $("button").css({
+          margin: "20px 10px",
+          padding: "10px 20px",
+          "background-color": "#8451c3",
+          border: "none",
+          "border-radius": "5px",
+          color: "white",
+        });
+
+        $("#panel").css({
+          display: "none",
+          background: "#efe9f7",
+          padding: "20px",
+          "margin-top": "10px",
+        });
+
+        $(".h2").css({
+          "font-size": "30px",
+        });
+
+        $("#panel").css({
+          "max-width": "600px",
+          "font-family": "MyFontL",
+          margin: "0 auto",
+        });
+
+        $("#myParagraph").css({
+          "font-size": "23px",
+          "font-family": "MyFontL",
+          "margin-top": "3px",
+        });
+
+        // Task 2: Visibility Methods
+        $("#hideBtn").click(function () {
+          $("#myParagraph").hide();
+        });
+        $("#showBtn").click(function () {
+          $("#myParagraph").show();
+        });
+        $("#toggleBtn").click(function () {
+          $("#myParagraph").toggle();
+        });
+
+        // Task 3: Fade Methods
+        $("#fadeOutBtn").click(function () {
+          $("#myImage").fadeOut();
+        });
+        $("#fadeInBtn").click(function () {
+          $("#myImage").fadeIn();
+        });
+        $("#fadeToggleBtn").click(function () {
+          $("#myImage").fadeToggle();
+        });
+
+        // Task 4: Slide Methods
+        $("#slideDownBtn").click(function () {
+          $("#panel").slideDown();
+        });
+        $("#slideUpBtn").click(function () {
+          $("#panel").slideUp();
+        });
+        $("#slideToggleBtn").click(function () {
+          $("#panel").slideToggle();
+        });
+      });
+    </script>
+  </body>
+</html>

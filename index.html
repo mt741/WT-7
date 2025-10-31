@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Intro to jQuery</title>
+    <link rel="icon" href="icons/icon 1.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="nav-bar">
+        <ul>
+          <li><a href="index.html">Intro to jQuery</a></li>
+          <li><a href="index2.html">jQuery effects</a></li>
+          <li><a href="index3.html">DOM manipulation</a></li>
+          <li><a href="index4.html">Animations</a></li>
+          <li><a href="index5.html">Mini Project</a></li>
+        </ul>
+      </div>
+    </header>
+    <p id="head-title">This is the task number 1</p>
+    <p class="description">Some small description</p>
+    <div>
+      <p>This is the paragraph inside the div</p>
+    </div>
+    <!-- include jQuery from a CDN -->
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+  </body>
+  <script>
+    // task 0
+    $(document).ready(function () {
+      // function for checking is jQuery working
+      console.log("jQuery is working!");
+    });
+
+    // styles for menu
+    $("*").css({
+      padding: "0",
+      margin: "0",
+    });
+
+    $("#header").css({
+      "background-color": "#8451c3",
+      padding: "30px",
+      "align-items": "center",
+    });
+    $(".nav-bar").css({});
+
+    $("ul").css({
+      display: "flex",
+      "list-style": "none",
+      gap: "50px",
+      "text-align": "center",
+      "justify-content": "center",
+      "align-items": "center",
+    });
+
+    $("ul li a").css({
+      "font-family": "MyFontL",
+      color: "white",
+      "text-decoration": "none",
+      margin: "0",
+      padding: "0",
+    });
+
+    // selects element by id and changes text
+    $("#head-title").text("Hello from jQuery!");
+
+    // selects element by class and changes HTML (adds bold text)
+    $(".description").html("<strong>This text is now bold</strong>");
+
+    // selects element by tag (all <p> elements) and changes style
+    $("p").css({
+      "font-family": "MyFontM",
+      "font-size": "30px",
+      "text-align": "center",
+      "margin-top": "20px",
+    });
+  </script>
+</html>

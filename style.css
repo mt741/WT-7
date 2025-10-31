@@ -1,0 +1,80 @@
+@font-face {
+  font-family: "MyFontM";
+  src: url("fonts/SF-Pro-Display-Medium.otf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyFontL";
+  src: url("fonts/SF-Pro-Display-Light.otf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: "MyFontM";
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+button {
+  margin: 10px auto;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.buttons{
+  display: flex;
+  justify-content: center;
+}
+
+#box {
+  width: 100px;
+  height: 100px;
+  background-color: #e8d5ff;
+  position: relative;
+  display: block;
+  margin: 0 auto;
+}
+
+
+#gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 900px;
+}
+
+.thumb {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid #ccc;
+  transition: transform 0.3s, border-color 0.3s;
+  display: none; /* start hidden for fadeIn */
+}
+
+.thumb:hover {
+  transform: scale(1.1);
+  border-color: #8451c3;
+}
+
+#preview {
+  color: grey;
+  font-family: "MyFontL";
+  font-size: 25px;
+}
+
+
+

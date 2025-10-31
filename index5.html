@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini Project</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="icons/icon 5.png" type="image/png" />
+  </head>
+  <body class="body-5">
+    <header id="header">
+      <div class="nav-bar">
+        <ul>
+          <li><a href="index.html">Intro to jQuery</a></li>
+          <li><a href="index2.html">jQuery effects</a></li>
+          <li><a href="index3.html">DOM manipulation</a></li>
+          <li><a href="index4.html">Animations</a></li>
+          <li><a href="index5.html">Mini Project</a></li>
+        </ul>
+      </div>
+    </header>
+    <p class="h2">jQuery Image Gallery</p>
+
+    <button id="fadeInBtn">Fade In Thumbnails</button>
+    <button id="fadeOutBtn">Fade Out Thumbnails</button>
+
+    <div id="gallery">
+      <img
+        src="https://media-cdn.tripadvisor.com/media/photo-s/2b/6c/47/54/the-bayside-pool-near.jpg"
+        class="thumb"
+        alt="Img 1"
+      />
+      <img
+        src="https://funlifecrisis.com/wp-content/uploads/2022/07/Places-to-stay-near-Yosemite.jpg"
+        class="thumb"
+        alt="Img 2"
+      />
+      <img
+        src="https://blog.hotelslash.com/wp-content/uploads/2024/05/GlacierNP-1024x576.jpg"
+        class="thumb"
+        alt="Img 3"
+      />
+      <img
+        src="https://s3-media0.fl.yelpcdn.com/bphoto/md2_TOMbxALEqOcPDFRFNg/l.jpg"
+        class="thumb"
+        alt="Img 4"
+      />
+      <img
+        src="https://sagelodge.com/wp-content/uploads/2023/04/1440x750-pond-view-of-the-ranch-houses-with-mountains-and-fields-Sage-Lodge-during-the-summer-Montana-Luxury-Hotel-near-Yellowstone-National-Park.jpg"
+        class="thumb"
+        alt="Img 5"
+      />
+      <img
+        src="https://www.sunset.com/wp-content/uploads/clayoquot-wilderness-lodge-exterior-1024x725.jpg"
+        class="thumb"
+        alt="Img 5"
+      />
+    </div>
+
+    <div id="preview">
+      <img src="" alt="Preview" id="previewImg" />
+    </div>
+
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+  </body>
+  <script>
+    // task 0
+    $(document).ready(function () {
+      // function for checking is jQuery working
+      console.log("jQuery is working!");
+
+      // styles for menu
+      $("body, ul, li, p, h1, h2, h3, img").css({
+        padding: "0",
+        margin: "0",
+      });
+
+      $("#header").css({
+        "background-color": "#8451c3",
+        padding: "30px",
+      });
+
+      $("ul").css({
+        display: "flex",
+        "list-style": "none",
+        gap: "50px",
+        "text-align": "center",
+        "justify-content": "center",
+        "align-items": "center",
+      });
+
+      $("ul li a").css({
+        "font-family": "MyFontL",
+        color: "white",
+        "text-decoration": "none",
+        margin: "0",
+        padding: "0",
+      });
+
+      $("button").css({
+        margin: "20px auto",
+        padding: "13px 20px",
+        "background-color": "#8451c3",
+        border: "none",
+        "border-radius": "5px",
+        color: "white",
+      });
+
+      $(".h2").css({
+        "font-size": "30px",
+        "margin-bottom": "10px",
+        "margin-top": "20px",
+      });
+
+      $("#fadeInBtn").click(function () {
+        $(".thumb").fadeIn(1000);
+      });
+
+      $("#fadeOutBtn").click(function () {
+        $(".thumb").fadeOut(1000);
+      });
+
+      // Click thumbnail to enlarge in preview
+      $(".thumb").click(function () {
+        var src = $(this).attr("src");
+        $("#previewImg").fadeOut(200, function () {
+          $(this).attr("src", src).fadeIn(300);
+        });
+      });
+    });
+  </script>
+</html>

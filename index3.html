@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DOM manipulation</title>
+    <link rel="icon" href="icons/icon 3.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="nav-bar">
+        <ul class="menu-nav-bar">
+          <li><a href="index.html">Intro to jQuery</a></li>
+          <li><a href="index2.html">jQuery effects</a></li>
+          <li><a href="index3.html">DOM manipulation</a></li>
+          <li><a href="index4.html">Animations</a></li>
+          <li><a href="index5.html">Mini Project</a></li>
+        </ul>
+      </div>
+    </header>
+    <!-- task 5 -->
+    <section id="add-remove">
+      <p class="h2">Add & Remove Elements</p>
+      <ul id="myList">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+      </ul>
+      <div class="buttons">
+        <button id="add-item">Add Item</button>
+        <button id="remove-item">Remove Item</button>
+        <button id="prepend-item">Prepend Item</button>
+      </div>
+    </section>
+
+    <!-- task 6 -->
+    <section id="attributes">
+      <p class="h2">Modifying Attributes</p>
+      <img
+        id="my-image"
+        src="https://images.adsttc.com/media/images/66d1/fde2/d393/f151/0923/ab7b/newsletter/20-hotels-and-cabins-surrounded-by-nature_1.jpg?1725038056"
+        alt="image"
+      />
+      <button id="change-img">Change Image</button>
+
+      <p>
+        Visit
+        <a id="myLink" href="https://google.com" target="_blank">Google</a>
+      </p>
+      <button id="changeLink">Change Link to Youtube</button>
+    </section>
+
+    <!-- task 7 -->
+    <section id="form-section">
+      <p class="h2">Form Interaction</p>
+      <form id="user-form" onsubmit="return false;">
+        <div class="input-field">
+          <label>Name: </label>
+          <input type="text" id="name-input" placeholder="Enter name" />
+        </div>
+        <div class="input-field">
+          <label>Email: </label>
+          <input type="email" id="email-input" placeholder="Enter email" />
+        </div>
+      </form>
+
+      <div class="preview">
+        <p class="h3">Live Preview:</p>
+        <p>Name: <span id="display-name"></span></p>
+        <p>Email: <span id="display-email"></span></p>
+      </div>
+    </section>
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      $(document).ready(function () {
+        console.log("jQuery is working!");
+
+        $("*").css({
+          padding: "0",
+          margin: "0",
+        });
+
+        $("#header").css({
+          "background-color": "#8451c3",
+          padding: "30px",
+          margin: "0px",
+          "align-items": "center",
+        });
+
+        $(".menu-nav-bar").css({
+          display: "flex",
+          "list-style": "none",
+          gap: "50px",
+          "text-align": "center",
+          "justify-content": "center",
+          "align-items": "center",
+        });
+
+        $(".menu-nav-bar li a").css({
+          "font-family": "MyFontL",
+          color: "white",
+          "text-decoration": "none",
+          margin: "0",
+          padding: "0",
+        });
+
+        $(".h2").css({
+          "font-size": "30px",
+          "margin-bottom": "10px",
+        });
+
+        $("section").css({
+          margin: "20px",
+        });
+
+        let count = 4; // track list items
+
+        $("button").css({
+          margin: "20px 10px",
+          padding: "10px 20px",
+          "background-color": "#8451c3",
+          "border": "none",
+          "border-radius": "5px",
+          "color": "white"
+        });
+
+        $("#my-image").css({
+          display: "block",
+          "max-width": "200px",
+          margin: "0 auto",
+        });
+
+        $("#myList").css({
+          "list-style": "none",
+          display: "flex",
+          "flex-direction": "column",
+          gap: "3px",
+        });
+
+        $("#myList li").css({
+          "font-size": "21px",
+          "font-family": "MyFontL",
+        });
+
+        $("#add-item").click(function () {
+          $("#myList").append("<li>Item " + count + "</li>");
+          $("#myList li").css({
+            "font-size": "21px",
+            "font-family": "MyFontL",
+          });
+          count++;
+        });
+
+        $("#prepend-item").click(function () {
+          $("#myList").prepend("<li>New First Item</li>");
+          $("#myList li").css({
+            "font-size": "21px",
+            "font-family": "MyFontL",
+          });
+        });
+
+        $("#remove-item").click(function () {
+          $("#myList li:last").remove();
+        });
+
+        // === Task 6: Modifying Attributes ===
+        $("#change-img").click(function () {
+          $("#my-image").attr(
+            "src",
+            "https://fbi.cults3d.com/uploaders/29458358/illustration-file/11d7dac4-3f16-47f5-8a6a-142d41cccdb5/chihuahua-dog-dogs-wallpaper-preview.jpg"
+          );
+        });
+
+        $("#changeLink").click(function () {
+          $("#myLink").attr("href", "https://www.youtube.com").text("Youtube");
+        });
+
+        $("#form-section").css({
+          "margin-bottom": "30px",
+        });
+
+        $(".input-field").css({
+          display: "flex",
+          "flex-direction": "column",
+          "text-align": "left",
+          "max-width": "520px",
+          margin: "0 auto",
+        });
+
+        $("input").css({
+          height: "39px",
+          margin: "7px 0px 13px 0px",
+          padding: "2px 4px",
+          "font-size": "15px",
+        });
+
+        $(".h3").css({
+          "font-size": "20px",
+          "margin-bottom": "5px",
+        });
+
+        $(".preview").css({
+          "text-align": "left",
+          "max-width": "520px",
+          margin: "0 auto",
+        });
+
+        $("#myLink").css({
+          "color": "#8451c3"
+        });
+
+        $("#name-input").on("input", function () {
+          $("#display-name").text($(this).val());
+        });
+
+        $("#email-input").on("input", function () {
+          $("#display-email").text($(this).val());
+        });
+      });
+    </script>
+  </body>
+</html>

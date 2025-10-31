@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Animations</title>
+    <link rel="icon" href="icons/icon 4.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="nav-bar">
+        <ul>
+          <li><a href="index.html">Intro to jQuery</a></li>
+          <li><a href="index2.html">jQuery effects</a></li>
+          <li><a href="index3.html">DOM manipulation</a></li>
+          <li><a href="index4.html">Animations</a></li>
+          <li><a href="index5.html">Mini Project</a></li>
+        </ul>
+      </div>
+    </header>
+    <div id="box"></div>
+
+    <p class="h2">Basic Animation</p>
+    <button id="basicAnimate">Animate Box</button>
+
+    <p class="h2">Sequential Animations</p>
+    <button id="seqAnimate">Run Sequential Animate</button>
+
+    <p class="h2">Combined Animation</p>
+    <button id="combinedAnimate">Run Combined Animation</button>
+
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+  </body>
+  <script>
+    $(document).ready(function () {
+      // function for checking is jQuery working
+      console.log("jQuery is working!");
+
+      // styles for menu
+      $("*").css({
+        padding: "0",
+        margin: "0",
+      });
+
+      $("#header").css({
+        "background-color": "#8451c3",
+        padding: "30px",
+      });
+
+      $("ul").css({
+        display: "flex",
+        "list-style": "none",
+        gap: "50px",
+        "text-align": "center",
+        "justify-content": "center",
+        "align-items": "center",
+      });
+
+      $("ul li a").css({
+        "font-family": "MyFontL",
+        color: "white",
+        "text-decoration": "none",
+        margin: "0",
+        padding: "0",
+      });
+
+      $(".h2").css({
+        "text-align": "center",
+        "margin-top": "20px",
+        "font-size" : "25px"
+      });
+
+      $("#box").css({
+        "margin": "20px auto"
+      })
+    
+    
+      // Task 8 (function for basic animation of square div)
+      $("#basicAnimate").click(function () {
+        $("#box").animate(
+          {
+            width: "200px",
+            height: "200px",
+            left: "100px",
+          },
+          1000
+        );
+      });
+
+      $("button").css({
+        margin: "20px auto",
+        padding: "13px 20px",
+        "background-color": "#8451c3",
+        border: "none",
+        "border-radius": "5px",
+        color: "white",
+      });
+
+      // Task 9 (function for sequential animation of square div)
+      $("#seqAnimate").click(function () {
+        $("#box")
+          .animate({ left: "200px" }, 500)
+          .animate({ top: "100px" }, 500)
+          .animate({ width: "50px", height: "50px" }, 500)
+          .animate(
+            { left: "0px", top: "0px", width: "100px", height: "100px" },
+            500
+          );
+      });
+
+      // Task 10 (combined animation)
+      $("#combinedAnimate").click(function () {
+        $("#box")
+          .animate(
+            {
+              left: "150px",
+              top: "150px",
+              width: "150px",
+              height: "150px",
+              opacity: 0.3,
+            },
+            1000
+          )
+          .animate(
+            {
+              left: "0px",
+              top: "0px",
+              width: "100px",
+              height: "100px",
+              opacity: 1,
+            },
+            1000
+          );
+      });
+    });
+  </script>
+</html>
